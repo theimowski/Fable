@@ -7,6 +7,9 @@
 
     <ItemGroup>
         <Compile Include="StdOutAnalyzer.fs"/>
+        <Compile Include="FeatureGapAnalyzer.fs"/>
+        <Compile Include="MutableStateAnalyzer.fs"/>
+        <Compile Include="SilentWildcardAnalyzer.fs"/>
     </ItemGroup>
 
     <ItemGroup>

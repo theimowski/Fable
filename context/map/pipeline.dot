@@ -1,0 +1,126 @@
+digraph FableCompiler {
+    graph [
+        rankdir=TB
+        fontname="Helvetica"
+        fontsize=11
+        splines=polyline
+        nodesep=0.7
+        ranksep=0.65
+        bgcolor="white"
+    ]
+    node [
+        fontname="Helvetica"
+        fontsize=10
+        shape=box
+        style="rounded,filled"
+        margin="0.25,0.12"
+    ]
+    edge [
+        fontname="Helvetica"
+        fontsize=9
+        color="#555555"
+        arrowsize=0.8
+    ]
+
+    // ── Input ──
+    fsrc [
+        label="F# Source\n(user project)"
+        shape=parallelogram
+        fillcolor="#EBF5FB"
+        color="#2E86C1"
+        style="filled"
+    ]
+
+    // ── Shared pipeline ──
+    fcs [
+        label="F# Compiler Services\nlib/fcs/"
+        fillcolor="#D6EAF8"
+        color="#2E86C1"
+    ]
+
+    f2f [
+        label="FSharp2Fable\nsrc/Fable.Transforms/FSharp2Fable.fs"
+        fillcolor="#D6EAF8"
+        color="#2E86C1"
+    ]
+
+    fir [
+        label="Fable IR\nsrc/Fable.AST/Fable.fs"
+        fillcolor="#A9DFBF"
+        color="#1E8449"
+        penwidth=2.5
+        fontsize=12
+        fontname="Helvetica-Bold"
+    ]
+
+    ftrans [
+        label="Fable Transforms\nsrc/Fable.Transforms/FableTransforms.fs"
+        fillcolor="#D6EAF8"
+        color="#2E86C1"
+    ]
+
+    // ── Target code generators ──
+    subgraph cluster_targets {
+        label="Target Code Generators  (src/Fable.Transforms/)"
+        style=dashed
+        color="#AAB7B8"
+        fontname="Helvetica"
+        fontsize=10
+        margin=16
+
+        js [
+            label="JavaScript / TypeScript\nFable2Babel.fs"
+            fillcolor="#FADBD8"
+            color="#C0392B"
+        ]
+        py [
+            label="Python\nPython/Fable2Python.Transforms.fs"
+            fillcolor="#FADBD8"
+            color="#C0392B"
+        ]
+        rust [
+            label="Rust\nRust/Fable2Rust.fs"
+            fillcolor="#FADBD8"
+            color="#C0392B"
+        ]
+        dart [
+            label="Dart\nDart/Fable2Dart.fs"
+            fillcolor="#FADBD8"
+            color="#C0392B"
+        ]
+        beam [
+            label="BEAM / Erlang\nBeam/Fable2Beam.fs"
+            fillcolor="#FADBD8"
+            color="#C0392B"
+        ]
+
+        { rank=same; js; py; rust; dart; beam }
+    }
+
+    // ── Output ──
+    out [
+        label="Target Source Files\n(generated output)"
+        shape=parallelogram
+        fillcolor="#FEF9E7"
+        color="#B7950B"
+        style="filled"
+    ]
+
+    // ── Pipeline edges ──
+    fsrc -> fcs [label=" F# source files"]
+    fcs  -> f2f [label=" typed F# AST"]
+    f2f  -> fir [label=" Fable expressions"]
+    fir  -> ftrans [label=" common Fable IR  "]
+
+    ftrans -> js   [label=" optimized\l Fable IR\l"]
+    ftrans -> py
+    ftrans -> rust
+    ftrans -> dart
+    ftrans -> beam
+
+    js   -> out
+    py   -> out
+    rust -> out
+    dart -> out
+    beam -> out
+}
