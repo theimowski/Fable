@@ -238,3 +238,6 @@ Cargo.lock
 tests/React/Components.Copied.fs
 
 .build-cache/
+
+.claude/**/*10x-*
+.claude/**/m*l*
