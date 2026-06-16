@@ -36,6 +36,7 @@
     <Compile Include="Quicktest/Rust.fs" />
     <Compile Include="Quicktest/Dart.fs" />
     <Compile Include="Quicktest/Beam.fs" />
+    <Compile Include="Analyze.fs" />
     <Compile Include="FcsRepo.fs" />
     <Compile Include="Publish.fs" />
     <Compile Include="GithubRelease.fs" />

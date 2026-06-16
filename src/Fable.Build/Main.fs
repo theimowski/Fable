@@ -102,6 +102,10 @@ Available commands:
                                     different from the version in the packages,
                                     the package will be published
 
+    analyze                         Run FSharp.Analyzers against all compiler source projects
+                                    (Fable.AST, Fable.Compiler, Fable.Transforms, Fable.Cli)
+                                    Builds src/Fable.Analyzers first, then runs the CLI tool
+
     github-release                  Create a GitHub release based on the CHANGELOG.md
                                     file and the version in the package.json
                                     This will also invoke the publish command
@@ -168,6 +172,7 @@ let main argv =
         | "github-release" :: args -> GithubRelease.handle args
         | "package" :: args -> Package.handle args
         | "automated-release" :: args -> AutomatedRelease.handle args
+        | "analyze" :: args -> Analyze.handle args
         | "help" :: _
         | "--help" :: _
         | _ -> printHelp ()
